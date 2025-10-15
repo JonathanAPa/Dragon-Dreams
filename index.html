@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dragon Dreams | Moda Negra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ======= ESTILOS GLOBALES ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ======= HEADER ======= */
+    header {
+      background-color: rgba(15, 15, 15, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 3px;
+      color: #00aaff;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 5px #00aaff,
+        0 0 10px #00aaff,
+        0 0 20px #0077ff,
+        0 0 40px #0077ff;
+      animation: neonGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonGlow {
+      from {
+        text-shadow:
+          0 0 5px #00aaff,
+          0 0 10px #00aaff,
+          0 0 20px #0077ff,
+          0 0 40px #0077ff;
+      }
+      to {
+        text-shadow:
+          0 0 10px #00ccff,
+          0 0 20px #00ccff,
+          0 0 30px #0099ff,
+          0 0 60px #0099ff;
+      }
+    }
+
+    nav a {
+      margin: 0 20px;
+      color: #ccc;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00aaff;
+    }
+
+    .cart-icon {
+      cursor: pointer;
+      font-size: 22px;
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: #00aaff;
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    /* ======= HERO ======= */
+    .hero {
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), #000),
+      url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h2 {
+      font-size: 56px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px rgba(30, 144, 255, 0.6);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #ccc;
+      margin-top: 15px;
+      max-width: 600px;
+    }
+
+    .hero button {
+      margin-top: 30px;
+      background-color: #00aaff;
+      border: none;
+      color: #fff;
+      padding: 14px 40px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px rgba(0,170,255,0.4);
+    }
+
+    .hero button:hover {
+      background-color: #0088dd;
+      box-shadow: 0 0 20px rgba(0,170,255,0.6);
+    }
+
+    .hero .subtitulo {
+      font-size: 18px;
+      color: #ccc;
+      margin-top: 15px;
+      max-width: 600px;
+      text-shadow: 0 0 5px rgba(30,144,255,0.4);
+    }
+
+    /* ======= PRODUCTOS ======= */
+    section {
+      padding: 80px 40px;
+    }
+
+    #mujeres {
+      border-top: 2px solid #111;
+      margin-top: 40px;
+      padding-top: 60px;
+    }
+
+    h3 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 50px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      color: #00aaff;
+    }
+
+    h3::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background-color: #00aaff;
+      border-radius: 2px;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .producto {
+      background-color: #111;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #1c1c1c;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .producto:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(0,170,255,0.4);
+    }
+
+    .producto img {
+      width: 100%;
+      height: 370px;
+      object-fit: cover;
+    }
+
+    .producto-content {
+      padding: 20px;
+    }
+
+    .producto h4 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .producto p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .precio {
+      color: #00aaff;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .stock {
+      color: #ccc;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .producto button {
+      width: 100%;
+      background-color: #00aaff;
+      border: none;
+      color: white;
+      padding: 12px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .producto button:hover {
+      background-color: #0088dd;
+      box-shadow: 0 0 15px rgba(0,170,255,0.4);
+    }
+
+    .producto button:disabled {
+      background-color: #333;
+      color: #888;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ======= CARRITO ======= */
+    .carrito {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100%;
+      background-color: #111;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+      padding: 20px;
+      transition: 0.4s ease;
+      z-index: 200;
+      overflow-y: auto;
+    }
+
+    .carrito.active {
+      right: 0;
+    }
+
+    .carrito h3 {
+      color: #00aaff;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .carrito-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222;
+      padding: 10px 0;
+    }
+
+    .carrito-item img {
+      width: 50px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .carrito-item button {
+      background: none;
+      border: none;
+      color: #ff4c4c;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .total {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    .cerrar {
+      display: block;
+      text-align: right;
+      font-size: 22px;
+      color: #ccc;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-pagar {
+      display: block;
+      width: 100%;
+      margin-top: 25px;
+      background-color: #00aaff;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-pagar:hover {
+      background-color: #0088dd;
+      box-shadow: 0 0 20px rgba(0,170,255,0.5);
+    }
+
+    footer {
+      background-color: #0a0a0a;
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid #1a1a1a;
+      font-size: 14px;
+    }
+
+    footer p:first-child {
+      color: #00aaff;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dragon Dreams</h1>
+    <nav>
+      <a href="#hombres">Hombres</a>
+      <a href="#mujeres">Mujeres</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="cart-icon" onclick="toggleCarrito()">🛒<span class="cart-count" id="cart-count">0</span></div>
+  </header>
+
+  <section class="hero">
+    <h2>Estilo Oscuro con Actitud</h2>
+    <p>Descubre la ropa negra más elegante, diseñada para quienes buscan estilo, poder y confianza en cada paso.</p>
+    <p class="subtitulo">Quiénes somos: Dragon Dreams es tu destino de ropa negra premium, creada para destacar y marcar la diferencia.</p>
+    <button>Explorar Colección</button>
+  </section>
+
+  <!-- SECCION HOMBRES -->
+  <section id="hombres">
+    <h3>Ropa de Hombre</h3>
+    <div class="productos" id="productos-hombres"></div>
+  </section>
+
+  <!-- SECCION MUJERES -->
+  <section id="mujeres">
+    <h3>Ropa de Mujer</h3>
+    <div class="productos" id="productos-mujeres"></div>
+  </section>
+
+  <!-- CARRITO -->
+  <div class="carrito" id="carrito">
+    <span class="cerrar" onclick="toggleCarrito()">✖</span>
+    <h3>Tu Carrito</h3>
+    <div id="carrito-items"></div>
+    <p class="total" id="total">Total: $0 MXN</p>
+    <button class="btn-pagar" onclick="pagar()">💳 Pagar</button>
+  </div>
+
+  <footer id="contacto">
+    <p>© 2025 Dragon Dreams</p>
+    <p>dragdreams@gmail.com</p>
+    <p>Tel: +52 282 283 0092</p>
+    <p>Calle Constitución de 1917 1101, Puebla, Pue.</p>
+  </footer>
+
+  <script>
+    let carrito = [];
+    let productos = [
+      // ==== HOMBRES ====
+      { nombre: "Camisa Negra Slim Fit", precio: 699, stock: 50, img: "https://th.bing.com/th/id/OIP.bbUT_rwUn_jc5xBu6nlQyQHaKe?rs=1&pid=ImgDetMain" },
+      { nombre: "Pantalón Formal Negro", precio: 849, stock: 45, img: "https://sgfm.elcorteingles.es/SGFM/dctm/MEDIA03/201603/17/00151320400016____1__516x640.jpg" },
+      { nombre: "Chamarra de Cuero", precio: 1299, stock: 30, img: "https://tse1.mm.bing.net/th/id/OIP.zJDKy_rW5KNYCHPVAZrRQQHaJR?pid=ImgDetMain" },
+      { nombre: "Sudadera Negra Minimalista", precio: 599, stock: 40, img: "https://img.kwcdn.com/thumbnail/s/188dfcf2c93bbe6eab6d783b2f2d1a72_e10f306204ef.jpeg?imageView2/2/w/264/q/70/format/avif" },
+      { nombre: "Botas Negras de Cuero", precio: 999, stock: 25, img: "https://tse2.mm.bing.net/th/id/OIP.6WGpKzic2Hw_BjVCIYIuTQHaHa?cb=12&pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3" },
+
+      // ==== MUJERES ====
+      { nombre: "Vestido Elegante Negro", precio: 899, stock: 35, img: "https://tse2.mm.bing.net/th/id/OIP.61U5Q0s8XeWAEFNhnzsLKAHaJ4?pid=ImgDetMain" },
+      { nombre: "Blusa Casual Negra", precio: 649, stock: 20, img: "https://img.kwcdn.com/thumbnail/s/1c05b8a471123fd9e3595fb9bba56d4c_edb80e751642.jpg" },
+      { nombre: "Abrigo Largo Negro", precio: 1499, stock: 18, img: "https://img.kwcdn.com/thumbnail/s/0bb4dd91982ad561460a4c28bc4eff20_71bcde8c1047.jpg" },
+      { nombre: "Falda Negra Plisada", precio: 499, stock: 45, img: "https://tse4.mm.bing.net/th/id/OIP.2jdMyvzSzfE7gbpbdHxozQHaLH?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" },
+      { nombre: "Tacones Negros Brillantes", precio: 899, stock: 28, img: "https://www.somosmamas.com.ar/wp-content/uploads/2020/04/tacones-negros15-1024x895.jpg" }
+    ];
+
+    function renderProductos() {
+      const hombresContainer = document.getElementById("productos-hombres");
+      const mujeresContainer = document.getElementById("productos-mujeres");
+
+      hombresContainer.innerHTML = "";
+      mujeresContainer.innerHTML = "";
+
+      productos.forEach((p, i) => {
+        const productoHTML = `
+          <div class="producto">
+            <img src="${p.img}" alt="${p.nombre}">
+            <div class="producto-content">
+              <h4>${p.nombre}</h4>
+              <p class="precio">$${p.precio}</p>
+              <p class="stock">Stock disponible: ${p.stock}</p>
+              <button ${p.stock <= 0 ? "disabled" : ""} onclick="agregarAlCarrito(${i})">Agregar al carrito</button>
+            </div>
+          </div>
+        `;
+        if (i < 5) hombresContainer.innerHTML += productoHTML;
+        else mujeresContainer.innerHTML += productoHTML;
+      });
+    }
+
+    function toggleCarrito() {
+      document.getElementById("carrito").classList.toggle("active");
+    }
+
+    function agregarAlCarrito(index) {
+      let producto = productos[index];
+      if (producto.stock > 0) {
+        carrito.push({ nombre: producto.nombre, precio: producto.precio });
+        producto.stock--;
+        actualizarCarrito();
+        renderProductos();
+      }
+    }
+
+    function eliminarDelCarrito(index) {
+      let nombre = carrito[index].nombre;
+      let prod = productos.find(p => p.nombre === nombre);
+      if (prod) prod.stock++;
+      carrito.splice(index, 1);
+      actualizarCarrito();
+      renderProductos();
+    }
+
+    function actualizarCarrito() {
+      const itemsContainer = document.getElementById("carrito-items");
+      const totalElement = document.getElementById("total");
+            const countElement = document.getElementById("cart-count");
+
+      itemsContainer.innerHTML = "";
+      let total = 0;
+
+      carrito.forEach((item, index) => {
+        total += item.precio;
+        itemsContainer.innerHTML += `
+          <div class="carrito-item">
+            <img src="${productos.find(p => p.nombre === item.nombre)?.img}" alt="${item.nombre}">
+            <span>${item.nombre}</span>
+            <span>$${item.precio}</span>
+            <button onclick="eliminarDelCarrito(${index})">✖</button>
+          </div>
+        `;
+      });
+
+      totalElement.textContent = `Total: $${total} MXN`;
+      countElement.textContent = carrito.length;
+    }
+
+    function pagar() {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío 🛒");
+        return;
+      }
+
+      let total = carrito.reduce((sum, item) => sum + item.precio, 0);
+      alert(`Gracias por tu compra en Dragon Dreams 🐉\nTotal: $${total} MXN\n\nTu pedido está siendo procesado.`);
+      carrito = [];
+      actualizarCarrito();
+      renderProductos();
+      toggleCarrito();
+    }
+
+    // Inicializar productos al cargar la página
+    renderProductos();
+  </script>
+</
+
